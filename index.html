@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Etsy Title A/B Test Simulator | SEO Tool for Sellers</title>
+  <meta name="description" content="Simulate Etsy listing title performance with A/B testing. Compare SEO keywords, length, and readability. Built for Etsy sellers.">
+  <meta name="keywords" content="etsy listing title generator, etsy seo keyword tool, csv to json converter, amazon fba calculator, shopify csv bulk editor, etsy sellers, csv/json tools, amazon seller tools, etsy listing title a/b testing simulator">
+  <link rel="canonical" href="https://example.org/etsy-title-ab-test">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #faf9f7;
+      color: #1e1e1e;
+      line-height: 1.5;
+      padding: 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      padding: 1.5rem 1.2rem 2.5rem;
+    }
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: #0f172a;
+    }
+    .subhead {
+      font-size: 1rem;
+      color: #475569;
+      border-left: 4px solid #f97316;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+    @media (min-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9e7e2;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card h2 span {
+      background: #f97316;
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+    .title-input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      background: #fff;
+      transition: border 0.15s;
+      resize: vertical;
+      min-height: 80px;
+    }
+    .title-input:focus {
+      outline: none;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .stat-badge {
+      background: #f1f5f9;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    .score-box {
+      background: #fff7ed;
+      border-radius: 18px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid #fed7aa;
+    }
+    .score-main {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #c2410c;
+    }
+    .score-desc {
+      font-size: 0.9rem;
+    }
+    .btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #f97316;
+    }
+    .btn-outline {
+      background: white;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-outline:hover {
+      border-color: #f97316;
+      background: #fff7ed;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .result-panel {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+    }
+    .winner-tag {
+      background: #d9f99d;
+      color: #3f6212;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+    .affiliate-section {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 1.2rem;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .affiliate-link {
+      background: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 500;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .ad-placeholder {
+      background: linear-gradient(135deg, #fef9c3, #fef3c7);
+      border: 1px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .privacy-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.5rem;
+      text-align: center;
+    }
+    .resource-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .resource-item {
+      background: white;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      border: 1px solid #d1d5db;
+      color: #1e293b;
+      text-decoration: none;
+    }
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+    .metric-note {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+    .char-count {
+      font-weight: 600;
+    }
+    .keyword-chip {
+      background: #e2e8f0;
+      border-radius: 20px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      display: inline-block;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>✂️ Etsy Title A/B Test Simulator</h1>
+    <div class="subhead">Paste two title variants — get instant SEO score, keyword density & readability. Built for Etsy sellers.</div>
+  </header>
+
+  <!-- core simulator grid -->
+  <div class="grid">
+    <!-- Variant A -->
+    <div class="card">
+      <h2><span>A</span> Title A</h2>
+      <textarea id="titleA" class="title-input" placeholder="e.g. Personalized Wooden Name Puzzle | Baby Gift | Custom Toy for Toddlers">Personalized Wooden Name Puzzle | Baby Gift | Custom Toy for Toddlers</textarea>
+      <div class="stats-row" id="statsA">
+        <span class="stat-badge">0 chars</span>
+        <span class="stat-badge">0 words</span>
+        <span class="stat-badge">0 keywords</span>
+      </div>
+      <div class="score-box" id="scoreA">
+        <div class="flex-between">
+          <span class="score-main" id="scoreValueA">78</span>
+          <span class="score-desc">SEO strength</span>
+        </div>
+        <div style="font-size:0.85rem; margin-top: 0.5rem;" id="descA">Good length, use more specific keywords</div>
+      </div>
+    </div>
+
+    <!-- Variant B -->
+    <div class="card">
+      <h2><span>B</span> Title B</h2>
+      <textarea id="titleB" class="title-input" placeholder="e.g. Custom Name Puzzle Wooden Toy for Kids – Educational Gift for 1 Year Old">Custom Name Puzzle Wooden Toy for Kids – Educational Gift for 1 Year Old</textarea>
+      <div class="stats-row" id="statsB">
+        <span class="stat-badge">0 chars</span>
+        <span class="stat-badge">0 words</span>
+        <span class="stat-badge">0 keywords</span>
+      </div>
+      <div class="score-box" id="scoreB">
+        <div class="flex-between">
+          <span class="score-main" id="scoreValueB">84</span>
+          <span class="score-desc">SEO strength</span>
+        </div>
+        <div style="font-size:0.85rem; margin-top: 0.5rem;" id="descB">Strong keyword usage, consider adding "personalized"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- action row -->
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem;">
+    <button class="btn" id="simulateBtn">⟳ Simulate & compare</button>
+    <button class="btn btn-outline" id="resetBtn">Reset to defaults</button>
+  </div>
+
+  <!-- result panel -->
+  <div class="result-panel" id="resultPanel">
+    <div class="flex-between">
+      <strong>🏆 Winner:</strong>
+      <span id="winnerLabel" class="winner-tag">B is stronger</span>
+    </div>
+    <div style="margin-top: 0.8rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <div><span style="color:#64748b;">A score:</span> <strong id="finalScoreA">78</strong></div>
+      <div><span style="color:#64748b;">B score:</span> <strong id="finalScoreB">84</strong></div>
+      <div><span style="color:#64748b;">Difference:</span> <strong id="diffLabel">+6</strong></div>
+    </div>
+    <div style="margin-top: 0.8rem; font-size: 0.9rem; background: #f1f5f9; padding: 0.6rem 1rem; border-radius: 30px;">
+      💡 <span id="tipText">Add "personalized" and "gift" to improve B. Use all 140 characters.</span>
+    </div>
+  </div>
+
+  <!-- ad placeholder (visible) -->
+  <div class="ad-placeholder">
+    <span style="font-size: 1.5rem;">📢</span> 
+    <span><strong>Sponsored:</strong> Etsy SEO Tool – <span style="font-weight:600;">eRank</span> · Marmalead · Alura. <a href="#" style="color:#b45309;">Try free trial</a> (affiliate)</span>
+  </div>
+
+  <!-- affiliate / resource placeholder -->
+  <div class="affiliate-section">
+    <div>
+      <span style="font-weight: 600;">📦 Seller toolkit</span>
+      <div class="resource-grid">
+        <a href="#" class="resource-item">Etsy Title Generator</a>
+        <a href="#" class="resource-item">CSV to JSON</a>
+        <a href="#" class="resource-item">FBA Calculator</a>
+        <a href="#" class="resource-item">Shopify CSV Editor</a>
+        <a href="#" class="resource-item">Amazon Seller Tools</a>
+      </div>
+    </div>
+    <a href="#" class="affiliate-link">🔗 Partner offers</a>
+  </div>
+
+  <!-- privacy note -->
+  <div class="privacy-note">
+    <span>🔒 Privacy: events may be counted anonymously for product improvement. No credentials collected.</span>
+    <span class="metric-note" id="metricStatus">(metrics disabled)</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- helper functions ----------
+    function reportEvent(name, payload) {
+      const endpoint = window.ORGANISM_METRICS_ENDPOINT;
+      if (!endpoint || typeof endpoint !== 'string') {
+        // silently ignore – no tracking configured
+        return;
+      }
+      try {
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: name, ...payload }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e) { /* noop */ }
+    }
+
+    // keyword list for Etsy SEO (common terms)
+    const KEYWORDS = [
+      'personalized', 'custom', 'gift', 'wooden', 'name', 'puzzle', 'baby', 'toddler', 
+      'kids', 'educational', 'toy', 'birthday', 'christmas', 'nursery', 'decoration', 
+      'newborn', 'engraved', 'handmade', 'montessori', 'learning', 'girl', 'boy', 
+      'unique', 'anniversary', 'shadow box', 'family', 'home decor', 'art', 'canvas'
+    ];
+
+    // scoring function: returns { score, desc, stats }
+    function evaluateTitle(title) {
+      const lower = title.toLowerCase();
+      const words = title.trim() ? title.trim().split(/\s+/) : [];
+      const charCount = title.length;
+      const wordCount = words.length;
+      // keyword hits
+      let hits = 0;
+      const found = [];
+      KEYWORDS.forEach(kw => {
+        if (lower.includes(kw)) {
+          hits++;
+          found.push(kw);
+        }
+      });
+      // score algorithm (0-100)
+      let score = 30; // base
+      // char length bonus (ideal 70-140)
+      if (charCount >= 70 && charCount <= 140) score += 25;
+      else if (charCount >= 50 && charCount < 70) score += 15;
+      else if (charCount > 140) score += 10;
+      else if (charCount < 30) score += 5;
+      // word count bonus
+      if (wordCount >= 8 && wordCount <= 15) score += 15;
+      else if (wordCount >= 5 && wordCount < 8) score += 8;
+      else if (wordCount > 15) score += 5;
+      // keyword bonus
+      score += Math.min(hits * 7, 35);
+      // punctuation / readability small bonus
+      if (title.includes('|') || title.includes('–') || title.includes('-')) score += 5;
+      if (title.includes(',')) score += 2;
+      // cap
+      score = Math.min(100, Math.max(0, score));
+      // description
+      let desc = '';
+      if (score >= 85) desc = 'Excellent Etsy SEO – strong keywords & length.';
+      else if (score >= 70) desc = 'Good title. Add more specific keywords (e.g., personalized, gift).';
+      else if (score >= 50) desc = 'Average. Use more descriptive words and increase length.';
+      else desc = 'Weak title – add key attributes and materials.';
+      return { score, desc, charCount, wordCount, hits, found };
+    }
+
+    // update UI for A and B
+    function updateAll() {
+      const titleA = document.getElementById('titleA').value;
+      const titleB = document.getElementById('titleB').value;
+      const resA = evaluateTitle(titleA);
+      const resB = evaluateTitle(titleB);
+
+      // stats A
+      document.getElementById('statsA').innerHTML = `
+        <span class="stat-badge">${resA.charCount} chars</span>
+        <span class="stat-badge">${resA.wordCount} words</span>
+        <span class="stat-badge">${resA.hits} keywords</span>
+      `;
+      document.getElementById('scoreValueA').innerText = resA.score;
+      document.getElementById('descA').innerText = resA.desc;
+
+      // stats B
+      document.getElementById('statsB').innerHTML = `
+        <span class="stat-badge">${resB.charCount} chars</span>
+        <span class="stat-badge">${resB.wordCount} words</span>
+        <span class="stat-badge">${resB.hits} keywords</span>
+      `;
+      document.getElementById('scoreValueB').innerText = resB.score;
+      document.getElementById('descB').innerText = resB.desc;
+
+      // result panel
+      const winner = resA.score >= resB.score ? 'A' : 'B';
+      const diff = Math.abs(resA.score - resB.score);
+      document.getElementById('winnerLabel').innerText = `${winner} is stronger`;
+      document.getElementById('finalScoreA').innerText = resA.score;
+      document.getElementById('finalScoreB').innerText = resB.score;
+      document.getElementById('diffLabel').innerText = (resA.score >= resB.score ? '+' : '') + (resA.score - resB.score);
+
+      // tip
+      let tip = '';
+      if (resA.score > resB.score) tip = 'Title A performs better. Consider adding "personalized" or "gift" to B.';
+      else if (resB.score > resA.score) tip = 'Title B wins! Try adding "wooden" or "custom" to A.';
+      else tip = 'Tie! Add more specific keywords to stand out.';
+      document.getElementById('tipText').innerText = tip;
+
+      // report event (only if endpoint configured)
+      reportEvent('title_simulated', { scoreA: resA.score, scoreB: resB.score, winner: winner });
+    }
+
+    // initial update
+    updateAll();
+
+    // event listeners
+    document.getElementById('simulateBtn').addEventListener('click', function() {
+      updateAll();
+      // manual event
+      reportEvent('simulate_click', { source: 'button' });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+      document.getElementById('titleA').value = 'Personalized Wooden Name Puzzle | Baby Gift | Custom Toy for Toddlers';
+      document.getElementById('titleB').value = 'Custom Name Puzzle Wooden Toy for Kids – Educational Gift for 1 Year Old';
+      updateAll();
+      reportEvent('reset_defaults', {});
+    });
+
+    // live typing update (debounced)
+    let debounceTimer;
+    ['titleA', 'titleB'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          updateAll();
+          reportEvent('live_edit', { field: id });
+        }, 250);
+      });
+    });
+
+    // display metric status
+    const metricStatus = document.getElementById('metricStatus');
+    if (window.ORGANISM_METRICS_ENDPOINT) {
+      metricStatus.innerText = '(metrics enabled)';
+    } else {
+      metricStatus.innerText = '(metrics disabled)';
+    }
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
